@@ -1,13 +1,18 @@
+
 name: NSE Daily EOD Scanner
 
 on:
   schedule:
-    # 11:00 UTC Monday-Friday == 4:30 PM IST (after NSE market close at 3:30 PM IST)
+    # Weekday daily scan: 4:30 PM IST
     - cron: "0 11 * * 1-5"
+
+    # Weekend weekly summary: 4:37 PM IST
+    - cron: "7 11 * * 6,0"
+
   workflow_dispatch:
     inputs:
       mode:
-        description: "Scan mode: auto (daily + weekly summary on Friday), daily, or weekly"
+        description: "Scan mode: auto, daily or weekly"
         required: false
         default: "auto"
         type: choice
@@ -15,8 +20,9 @@ on:
           - auto
           - daily
           - weekly
+
       force:
-        description: "Force run and send Telegram alert even when today's IST ^NSEI candle is missing"
+        description: "Force run even if today's NSE candle is missing"
         required: false
         default: false
         type: boolean
@@ -40,9 +46,18 @@ jobs:
           cache: "pip"
 
       - name: Install dependencies
-        run: python -m pip install --upgrade pip && pip install -r requirements.txt
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
 
-      - name: Run NSE EOD Scanner
+      # Daily scan runs on weekdays and manual daily/auto runs.
+      # It is deliberately skipped for weekend schedules.
+      - name: Run NSE Daily Scanner
+        if: |
+          (github.event_name == 'schedule' &&
+           github.event.schedule == '0 11 * * 1-5') ||
+          (github.event_name == 'workflow_dispatch' &&
+           inputs.mode != 'weekly')
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
@@ -54,13 +69,21 @@ jobs:
             python scanner.py
           fi
 
-      - name: Run Weekly Watchlist MA Summary (Fridays / Manual)
-        if: inputs.mode == 'weekly' || (inputs.mode != 'daily' && github.event_name == 'schedule')
+      # Weekly summary runs Friday, Saturday and Sunday.
+      - name: Run Weekly Watchlist MA Summary
+        if: |
+          github.event_name == 'schedule' ||
+          (github.event_name == 'workflow_dispatch' &&
+           (inputs.mode == 'weekly' ||
+            (inputs.mode == 'auto' &&
+             (github.event_name == 'workflow_dispatch'))))
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           SCAN_MODE: ${{ inputs.mode }}
           FORCE_RUN: ${{ inputs.force }}
+          EVENT_NAME: ${{ github.event_name }}
+          SCHEDULE: ${{ github.event.schedule }}
         run: |
           python - <<'EOF'
           import os
@@ -69,46 +92,83 @@ jobs:
           from zoneinfo import ZoneInfo
 
           mode = (os.environ.get("SCAN_MODE") or "auto").strip()
-          force = os.environ.get("FORCE_RUN", "").strip().lower() == "true"
-          is_friday_ist = datetime.now(ZoneInfo("Asia/Kolkata")).weekday() == 4
+          event = os.environ.get("EVENT_NAME", "")
+          schedule = os.environ.get("SCHEDULE", "")
 
-          if mode == "weekly" or (mode == "auto" and is_friday_ist):
+          weekday = datetime.now(
+              ZoneInfo("Asia/Kolkata")
+          ).weekday()
+
+          # Friday = 4, Saturday = 5, Sunday = 6
+          is_weekly_day = weekday in (4, 5, 6)
+
+          should_run = (
+              mode == "weekly"
+              or (mode == "auto" and is_weekly_day)
+              or (
+                  event == "schedule"
+                  and schedule == "7 11 * * 6,0"
+              )
+          )
+
+          if should_run:
               cmd = ["python", "scanner.py", "--weekly"]
-              if force:
+
+              if os.environ.get("FORCE_RUN", "").lower() == "true":
                   cmd.append("--force")
+
               subprocess.run(cmd, check=True)
           else:
-              print("Skipping weekly summary (not Friday IST and mode != 'weekly').")
+              print("Weekly summary skipped.")
           EOF
 
       - name: Notify Telegram on Workflow Failure
-        if: failure() && env.TELEGRAM_BOT_TOKEN != '' && env.TELEGRAM_CHAT_ID != ''
+        if: failure()
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_RUN_ID: ${{ github.run_id }}
+          GITHUB_SERVER_URL: ${{ github.server_url }}
+          GITHUB_WORKFLOW: ${{ github.workflow }}
         run: |
           python - <<'EOF'
           import os
           import requests
 
-          token = os.environ["TELEGRAM_BOT_TOKEN"]
-          chat_id = os.environ["TELEGRAM_CHAT_ID"]
+          token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+          chat_id = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
+
+          if not token or not chat_id:
+              print("Telegram secrets missing.")
+              raise SystemExit(0)
+
           repo = os.environ.get("GITHUB_REPOSITORY", "")
           run_id = os.environ.get("GITHUB_RUN_ID", "")
-          server = os.environ.get("GITHUB_SERVER_URL", "https://github.com")
-          workflow = os.environ.get("GITHUB_WORKFLOW", "NSE Daily EOD Scanner")
-          log_url = f"{server}/{repo}/actions/runs/{run_id}" if repo and run_id else ""
+          server = os.environ.get(
+              "GITHUB_SERVER_URL", "https://github.com"
+          )
+          workflow = os.environ.get(
+              "GITHUB_WORKFLOW", "NSE Daily EOD Scanner"
+          )
 
-          text = (
+          log_url = f"{server}/{repo}/actions/runs/{run_id}"
+
+          message = (
               f"GitHub Actions Workflow Failed: {workflow}\n"
               f"Repository: {repo}\n"
-              + (f"Run Log: {log_url}" if log_url else "")
+              f"Run Log: {log_url}"
           )
 
-          resp = requests.post(
+          response = requests.post(
               f"https://api.telegram.org/bot{token}/sendMessage",
-              json={"chat_id": chat_id, "text": text, "disable_web_page_preview": True},
-              timeout=20,
+              json={
+                  "chat_id": chat_id,
+                  "text": message,
+                  "disable_web_page_preview": True
+              },
+              timeout=20
           )
-          resp.raise_for_status()
+          response.raise_for_status()
+          print("Failure notification sent.")
           EOF
