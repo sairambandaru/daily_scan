@@ -55,8 +55,7 @@ jobs:
           fi
 
       - name: Run Weekly Watchlist MA Summary (Fridays / Manual)
-        if: always() && !cancelled() && (steps.install.outcome == 'success') && (inputs.mode == 'weekly' || (inputs.mode != 'daily' && github.event_name == 'schedule'))
-        id: weekly_check
+        if: inputs.mode == 'weekly' || (inputs.mode != 'daily' && github.event_name == 'schedule')
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
