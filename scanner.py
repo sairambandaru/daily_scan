@@ -30,6 +30,11 @@ def parse_args() -> argparse.Namespace:
         action="store_true",
         help="Send the weekly summary of all tracked stocks and their distance from 50-DMA and 200-DMA.",
     )
+    parser.add_argument(
+        "--force",
+        action="store_true",
+        help="Run scan and send Telegram message even if today's IST ^NSEI candle is missing.",
+    )
     return parser.parse_args()
 
 
@@ -142,10 +147,10 @@ def download_batch_data(tickers: List[str]) -> Dict[str, pd.DataFrame]:
     return results
 
 
-def is_market_open_today_ist() -> Tuple[bool, str]:
+def check_market_candle_ist() -> Tuple[bool, str, str]:
     """
-    Verify that ^NSEI has a completed daily candle matching today's date in IST.
-    Returns (is_open_today, formatted_ist_date).
+    Check ^NSEI for its latest candle date in IST vs today's IST date.
+    Returns (has_today_candle, display_date, latest_candle_str).
     """
     now_ist = datetime.now(IST)
     today_ist_date = now_ist.date()
@@ -162,11 +167,11 @@ def is_market_open_today_ist() -> Tuple[bool, str]:
         nifty_df = extract_ticker_df(nifty_raw, "^NSEI")
     except Exception as exc:
         logger.error("Error fetching ^NSEI for market holiday check: %s", exc)
-        return False, display_date
+        return False, display_date, "unknown"
 
     if nifty_df is None or nifty_df.empty:
         logger.warning("^NSEI returned empty data; treating as market closed / unavailable.")
-        return False, display_date
+        return False, display_date, "none"
 
     last_idx = nifty_df.index[-1]
     if last_idx.tzinfo is not None:
@@ -174,8 +179,9 @@ def is_market_open_today_ist() -> Tuple[bool, str]:
     else:
         last_candle_date = last_idx.date()
 
+    latest_candle_str = last_candle_date.strftime("%d-%b-%Y")
     logger.info("IST Today: %s | Latest ^NSEI candle date: %s", today_ist_date, last_candle_date)
-    return last_candle_date == today_ist_date, display_date
+    return last_candle_date == today_ist_date, display_date, latest_candle_str
 
 
 def consecutive_below_200dma(close_series: pd.Series, dma200_series: pd.Series) -> int:
@@ -320,15 +326,17 @@ def format_weekly_line(item: Dict[str, Any]) -> str:
 
 
 def build_telegram_message(
-    display_date: str,
+    report_label: str,
     buys: List[Dict[str, Any]],
     warnings: List[Dict[str, Any]],
     sells: List[Dict[str, Any]],
+    forced: bool = False,
 ) -> str:
+    prefix = "[FORCED TEST] " if forced else ""
     if not buys and not warnings and not sells:
-        return f"EOD Scan Complete ({display_date}): No Buy/Sell signals triggered today."
+        return f"{prefix}EOD Scan Complete ({report_label}): No Buy/Sell signals triggered today."
 
-    lines: List[str] = [f"*NSE EOD Scanner Report ({display_date})*"]
+    lines: List[str] = [f"*{prefix}NSE EOD Scanner Report ({report_label})*"]
 
     if buys:
         lines.append("\n*BUY Signals (Compounders — 50-DMA Pullback)*")
@@ -350,13 +358,15 @@ def build_telegram_message(
 
 
 def build_weekly_summary_message(
-    display_date: str,
+    report_label: str,
     compounder_rows: List[Dict[str, Any]],
     cyclical_rows: List[Dict[str, Any]],
     skipped_tickers: List[str],
+    forced: bool = False,
 ) -> str:
+    prefix = "[FORCED TEST] " if forced else ""
     lines: List[str] = [
-        f"*Weekly Watchlist MA Summary ({display_date})*",
+        f"*{prefix}Weekly Watchlist MA Summary ({report_label})*",
         "_Distance shown as % above (+) or below (-) 50-DMA and 200-DMA._",
     ]
 
@@ -464,17 +474,23 @@ def notify_error_if_configured(exc: Exception, tb_str: str) -> None:
         logger.error("Failed to send error alert to Telegram: %s", notify_exc)
 
 
-def run_scanner(weekly: bool = False) -> int:
+def run_scanner(weekly: bool = False, force: bool = False) -> int:
     bot_token = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
     chat_id = os.getenv("TELEGRAM_CHAT_ID", "").strip()
 
     if not bot_token or not chat_id:
         raise RuntimeError("Missing TELEGRAM_BOT_TOKEN or TELEGRAM_CHAT_ID environment variables.")
 
-    market_open, display_date = is_market_open_today_ist()
-    if not market_open:
+    has_today_candle, display_date, latest_candle_str = check_market_candle_ist()
+    if not has_today_candle and not force:
         logger.info("Indian market did not print a completed candle for %s today. Exiting cleanly.", display_date)
         return 0
+
+    report_label = (
+        display_date
+        if has_today_candle
+        else f"{display_date} | Latest Candle: {latest_candle_str}"
+    )
 
     config = load_config("config.yaml")
     all_tickers = list(dict.fromkeys(config["compounders"] + config["cyclicals_psu"]))
@@ -500,7 +516,7 @@ def run_scanner(weekly: bool = False) -> int:
                     cyclical_rows.append(snap)
 
         message = build_weekly_summary_message(
-            display_date, compounder_rows, cyclical_rows, skipped_tickers
+            report_label, compounder_rows, cyclical_rows, skipped_tickers, forced=not has_today_candle
         )
         logger.info(
             "Weekly summary prepared — Compounders: %d, Cyclicals/PSU: %d, Skipped: %d",
@@ -535,7 +551,9 @@ def run_scanner(weekly: bool = False) -> int:
             elif sig["type"] == "WARNING":
                 warnings.append(sig)
 
-    message = build_telegram_message(display_date, buys, warnings, sells)
+    message = build_telegram_message(
+        report_label, buys, warnings, sells, forced=not has_today_candle
+    )
     logger.info("Signals found — BUY: %d, WARNING: %d, SELL: %d", len(buys), len(warnings), len(sells))
 
     send_telegram_message(message, bot_token, chat_id)
@@ -546,7 +564,7 @@ def run_scanner(weekly: bool = False) -> int:
 def main() -> int:
     args = parse_args()
     try:
-        return run_scanner(weekly=args.weekly)
+        return run_scanner(weekly=args.weekly, force=args.force)
     except Exception as exc:
         tb_str = traceback.format_exc()
         logger.error("Scanner failed with exception:\n%s", tb_str)
