@@ -15,6 +15,11 @@ on:
           - auto
           - daily
           - weekly
+      force:
+        description: "Force run and send Telegram alert even when today's IST ^NSEI candle is missing"
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: read
@@ -41,16 +46,22 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: python scanner.py
+          FORCE_RUN: ${{ inputs.force }}
+        run: |
+          if [ "$FORCE_RUN" = "true" ]; then
+            python scanner.py --force
+          else
+            python scanner.py
+          fi
 
       - name: Run Weekly Watchlist MA Summary (Fridays / Manual)
-        if: >-
-          inputs.mode == 'weekly' ||
-          (inputs.mode != 'daily' && github.event_name == 'schedule' && format(github.event.schedule, '') != '')
+        if: always() && !cancelled() && (steps.install.outcome == 'success') && (inputs.mode == 'weekly' || (inputs.mode != 'daily' && github.event_name == 'schedule'))
+        id: weekly_check
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          DAY_OF_WEEK_UTC: ${{ format('{0}', 'friday') }}
+          SCAN_MODE: ${{ inputs.mode }}
+          FORCE_RUN: ${{ inputs.force }}
         run: |
           python - <<'EOF'
           import os
@@ -58,11 +69,15 @@ jobs:
           from datetime import datetime
           from zoneinfo import ZoneInfo
 
-          mode = "${{ inputs.mode }}" or "auto"
+          mode = (os.environ.get("SCAN_MODE") or "auto").strip()
+          force = os.environ.get("FORCE_RUN", "").strip().lower() == "true"
           is_friday_ist = datetime.now(ZoneInfo("Asia/Kolkata")).weekday() == 4
 
           if mode == "weekly" or (mode == "auto" and is_friday_ist):
-              subprocess.run(["python", "scanner.py", "--weekly"], check=True)
+              cmd = ["python", "scanner.py", "--weekly"]
+              if force:
+                  cmd.append("--force")
+              subprocess.run(cmd, check=True)
           else:
               print("Skipping weekly summary (not Friday IST and mode != 'weekly').")
           EOF
