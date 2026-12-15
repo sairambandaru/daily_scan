@@ -3,11 +3,11 @@ name: NSE Daily EOD Scanner
 
 on:
   schedule:
-    # Weekday daily scan: 4:30 PM IST
-    - cron: "0 11 * * 1-5"
+    # Weekday daily scan: 4:00 PM IST
+    - cron: "30 10 * * 1-5"
 
-    # Weekend weekly summary: 4:37 PM IST
-    - cron: "7 11 * * 6,0"
+    # Saturday weekly summary: 10:00 AM IST
+    - cron: "30 4 * * 6"
 
   workflow_dispatch:
     inputs:
@@ -55,7 +55,7 @@ jobs:
       - name: Run NSE Daily Scanner
         if: |
           (github.event_name == 'schedule' &&
-           github.event.schedule == '0 11 * * 1-5') ||
+           github.event.schedule == '30 10 * * 1-5') ||
           (github.event_name == 'workflow_dispatch' &&
            inputs.mode != 'weekly')
         env:
@@ -69,7 +69,7 @@ jobs:
             python scanner.py
           fi
 
-      # Weekly summary runs Friday, Saturday and Sunday.
+      # Weekly summary runs Friday and Saturday.
       - name: Run Weekly Watchlist MA Summary
         if: |
           github.event_name == 'schedule' ||
@@ -99,15 +99,15 @@ jobs:
               ZoneInfo("Asia/Kolkata")
           ).weekday()
 
-          # Friday = 4, Saturday = 5, Sunday = 6
-          is_weekly_day = weekday in (4, 5, 6)
+          # Friday = 4, Saturday = 5
+          is_weekly_day = weekday in (4, 5)
 
           should_run = (
               mode == "weekly"
               or (mode == "auto" and is_weekly_day)
               or (
                   event == "schedule"
-                  and schedule == "7 11 * * 6,0"
+                  and schedule == "30 4 * * 6"
               )
           )
 
