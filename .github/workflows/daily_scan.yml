@@ -3,10 +3,10 @@ name: NSE Daily EOD Scanner
 
 on:
   schedule:
-    # Weekday daily scan: 4:00 PM IST
-    - cron: "30 10 * * 1-5"
+    # Weekday daily scan: 4:45 PM IST (11:15 UTC)
+    - cron: "15 11 * * 1-5"
 
-    # Saturday weekly summary: 10:00 AM IST
+    # Saturday weekly summary: 10:00 AM IST (04:30 UTC)
     - cron: "30 4 * * 6"
 
   workflow_dispatch:
@@ -50,12 +50,11 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      # Daily scan runs on weekdays and manual daily/auto runs.
-      # It is deliberately skipped for weekend schedules.
+      # Weekday schedule and manual Auto/Daily runs execute only the daily scanner.
       - name: Run NSE Daily Scanner
         if: |
           (github.event_name == 'schedule' &&
-           github.event.schedule == '30 10 * * 1-5') ||
+           github.event.schedule == '15 11 * * 1-5') ||
           (github.event_name == 'workflow_dispatch' &&
            inputs.mode != 'weekly')
         env:
@@ -69,58 +68,23 @@ jobs:
             python scanner.py
           fi
 
-      # Weekly summary runs Friday and Saturday.
+      # Saturday schedule and manual Weekly runs execute only the weekly summary.
       - name: Run Weekly Watchlist MA Summary
         if: |
-          github.event_name == 'schedule' ||
+          (github.event_name == 'schedule' &&
+           github.event.schedule == '30 4 * * 6') ||
           (github.event_name == 'workflow_dispatch' &&
-           (inputs.mode == 'weekly' ||
-            (inputs.mode == 'auto' &&
-             (github.event_name == 'workflow_dispatch'))))
+           inputs.mode == 'weekly')
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          SCAN_MODE: ${{ inputs.mode }}
           FORCE_RUN: ${{ inputs.force }}
-          EVENT_NAME: ${{ github.event_name }}
-          SCHEDULE: ${{ github.event.schedule }}
         run: |
-          python - <<'EOF'
-          import os
-          import subprocess
-          from datetime import datetime
-          from zoneinfo import ZoneInfo
-
-          mode = (os.environ.get("SCAN_MODE") or "auto").strip()
-          event = os.environ.get("EVENT_NAME", "")
-          schedule = os.environ.get("SCHEDULE", "")
-
-          weekday = datetime.now(
-              ZoneInfo("Asia/Kolkata")
-          ).weekday()
-
-          # Friday = 4, Saturday = 5
-          is_weekly_day = weekday in (4, 5)
-
-          should_run = (
-              mode == "weekly"
-              or (mode == "auto" and is_weekly_day)
-              or (
-                  event == "schedule"
-                  and schedule == "30 4 * * 6"
-              )
-          )
-
-          if should_run:
-              cmd = ["python", "scanner.py", "--weekly"]
-
-              if os.environ.get("FORCE_RUN", "").lower() == "true":
-                  cmd.append("--force")
-
-              subprocess.run(cmd, check=True)
-          else:
-              print("Weekly summary skipped.")
-          EOF
+          if [ "$FORCE_RUN" = "true" ]; then
+            python scanner.py --weekly --force
+          else
+            python scanner.py --weekly
+          fi
 
       - name: Notify Telegram on Workflow Failure
         if: failure()
