@@ -1,0 +1,151 @@
+symbol,company_name,sector,index,market_cap_category,nse_symbol,isin_code
+ABB.NS,ABB India Ltd.,Capital Goods,NIFTY 100,Large Cap,ABB,INE117A01022
+ADANIENSOL.NS,Adani Energy Solutions Ltd.,Power,NIFTY 100,Large Cap,ADANIENSOL,INE931S01010
+ADANIENT.NS,Adani Enterprises Ltd.,Metals & Mining,NIFTY 100,Large Cap,ADANIENT,INE423A01024
+ADANIGREEN.NS,Adani Green Energy Ltd.,Power,NIFTY 100,Large Cap,ADANIGREEN,INE364U01010
+ADANIPORTS.NS,Adani Ports and Special Economic Zone Ltd.,Services,NIFTY 100,Large Cap,ADANIPORTS,INE742F01042
+ADANIPOWER.NS,Adani Power Ltd.,Power,NIFTY 100,Large Cap,ADANIPOWER,INE814H01029
+AMBUJACEM.NS,Ambuja Cements Ltd.,Construction Materials,NIFTY 100,Large Cap,AMBUJACEM,INE079A01024
+APOLLOHOSP.NS,Apollo Hospitals Enterprise Ltd.,Healthcare,NIFTY 100,Large Cap,APOLLOHOSP,INE437A01024
+ASIANPAINT.NS,Asian Paints Ltd.,Consumer Durables,NIFTY 100,Large Cap,ASIANPAINT,INE021A01026
+AXISBANK.NS,Axis Bank Ltd.,Financial Services,NIFTY 100,Large Cap,AXISBANK,INE238A01034
+BAJAJ-AUTO.NS,Bajaj Auto Ltd.,Automobile and Auto Components,NIFTY 100,Large Cap,BAJAJ-AUTO,INE917I01010
+BAJAJFINSV.NS,Bajaj Finserv Ltd.,Financial Services,NIFTY 100,Large Cap,BAJAJFINSV,INE918I01026
+BAJAJHLDNG.NS,Bajaj Holdings & Investment Ltd.,Financial Services,NIFTY 100,Large Cap,BAJAJHLDNG,INE118A01012
+BAJFINANCE.NS,Bajaj Finance Ltd.,Financial Services,NIFTY 100,Large Cap,BAJFINANCE,INE296A01032
+BANKBARODA.NS,Bank of Baroda,Financial Services,NIFTY 100,Large Cap,BANKBARODA,INE028A01039
+BEL.NS,Bharat Electronics Ltd.,Capital Goods,NIFTY 100,Large Cap,BEL,INE263A01024
+BHARTIARTL.NS,Bharti Airtel Ltd.,Telecommunication,NIFTY 100,Large Cap,BHARTIARTL,INE397D01024
+BOSCHLTD.NS,Bosch Ltd.,Automobile and Auto Components,NIFTY 100,Large Cap,BOSCHLTD,INE323A01026
+BPCL.NS,Bharat Petroleum Corporation Ltd.,Oil Gas & Consumable Fuels,NIFTY 100,Large Cap,BPCL,INE029A01011
+BRITANNIA.NS,Britannia Industries Ltd.,Fast Moving Consumer Goods,NIFTY 100,Large Cap,BRITANNIA,INE216A01030
+BSE.NS,BSE Ltd.,Financial Services,NIFTY 100,Large Cap,BSE,INE118H01025
+CANBK.NS,Canara Bank,Financial Services,NIFTY 100,Large Cap,CANBK,INE476A01022
+CGPOWER.NS,CG Power and Industrial Solutions Ltd.,Capital Goods,NIFTY 100,Large Cap,CGPOWER,INE067A01029
+CHOLAFIN.NS,Cholamandalam Investment and Finance Company Ltd.,Financial Services,NIFTY 100,Large Cap,CHOLAFIN,INE121A01024
+CIPLA.NS,Cipla Ltd.,Healthcare,NIFTY 100,Large Cap,CIPLA,INE059A01026
+COALINDIA.NS,Coal India Ltd.,Oil Gas & Consumable Fuels,NIFTY 100,Large Cap,COALINDIA,INE522F01014
+CUMMINSIND.NS,Cummins India Ltd.,Capital Goods,NIFTY 100,Large Cap,CUMMINSIND,INE298A01020
+DIVISLAB.NS,Divi's Laboratories Ltd.,Healthcare,NIFTY 100,Large Cap,DIVISLAB,INE361B01024
+DLF.NS,DLF Ltd.,Realty,NIFTY 100,Large Cap,DLF,INE271C01023
+DMART.NS,Avenue Supermarts Ltd.,Consumer Services,NIFTY 100,Large Cap,DMART,INE192R01011
+DRREDDY.NS,Dr. Reddy's Laboratories Ltd.,Healthcare,NIFTY 100,Large Cap,DRREDDY,INE089A01031
+EICHERMOT.NS,Eicher Motors Ltd.,Automobile and Auto Components,NIFTY 100,Large Cap,EICHERMOT,INE066A01021
+ENRIN.NS,Siemens Energy India Ltd.,Capital Goods,NIFTY 100,Large Cap,ENRIN,INE1NPP01017
+ETERNAL.NS,Eternal Ltd.,Consumer Services,NIFTY 100,Large Cap,ETERNAL,INE758T01015
+GAIL.NS,GAIL (India) Ltd.,Oil Gas & Consumable Fuels,NIFTY 100,Large Cap,GAIL,INE129A01019
+GODREJCP.NS,Godrej Consumer Products Ltd.,Fast Moving Consumer Goods,NIFTY 100,Large Cap,GODREJCP,INE102D01028
+GRASIM.NS,Grasim Industries Ltd.,Construction Materials,NIFTY 100,Large Cap,GRASIM,INE047A01021
+HAL.NS,Hindustan Aeronautics Ltd.,Capital Goods,NIFTY 100,Large Cap,HAL,INE066F01020
+HCLTECH.NS,HCL Technologies Ltd.,Information Technology,NIFTY 100,Large Cap,HCLTECH,INE860A01027
+HDFCAMC.NS,HDFC Asset Management Company Ltd.,Financial Services,NIFTY 100,Large Cap,HDFCAMC,INE127D01025
+HDFCBANK.NS,HDFC Bank Ltd.,Financial Services,NIFTY 100,Large Cap,HDFCBANK,INE040A01034
+HDFCLIFE.NS,HDFC Life Insurance Company Ltd.,Financial Services,NIFTY 100,Large Cap,HDFCLIFE,INE795G01014
+HINDALCO.NS,Hindalco Industries Ltd.,Metals & Mining,NIFTY 100,Large Cap,HINDALCO,INE038A01020
+HINDUNILVR.NS,Hindustan Unilever Ltd.,Fast Moving Consumer Goods,NIFTY 100,Large Cap,HINDUNILVR,INE030A01027
+HINDZINC.NS,Hindustan Zinc Ltd.,Metals & Mining,NIFTY 100,Large Cap,HINDZINC,INE267A01025
+HYUNDAI.NS,Hyundai Motor India Ltd.,Automobile and Auto Components,NIFTY 100,Large Cap,HYUNDAI,INE0V6F01027
+ICICIBANK.NS,ICICI Bank Ltd.,Financial Services,NIFTY 100,Large Cap,ICICIBANK,INE090A01021
+IDEA.NS,Vodafone Idea Ltd.,Telecommunication,NIFTY 100,Large Cap,IDEA,INE669E01016
+INDIGO.NS,InterGlobe Aviation Ltd.,Services,NIFTY 100,Large Cap,INDIGO,INE646L01027
+INFY.NS,Infosys Ltd.,Information Technology,NIFTY 100,Large Cap,INFY,INE009A01021
+IOC.NS,Indian Oil Corporation Ltd.,Oil Gas & Consumable Fuels,NIFTY 100,Large Cap,IOC,INE242A01010
+IRFC.NS,Indian Railway Finance Corporation Ltd.,Financial Services,NIFTY 100,Large Cap,IRFC,INE053F01010
+ITC.NS,ITC Ltd.,Fast Moving Consumer Goods,NIFTY 100,Large Cap,ITC,INE154A01025
+JINDALSTEL.NS,Jindal Steel Ltd.,Metals & Mining,NIFTY 100,Large Cap,JINDALSTEL,INE749A01030
+JIOFIN.NS,Jio Financial Services Ltd.,Financial Services,NIFTY 100,Large Cap,JIOFIN,INE758E01017
+JSWSTEEL.NS,JSW Steel Ltd.,Metals & Mining,NIFTY 100,Large Cap,JSWSTEEL,INE019A01038
+KOTAKBANK.NS,Kotak Mahindra Bank Ltd.,Financial Services,NIFTY 100,Large Cap,KOTAKBANK,INE237A01036
+LT.NS,Larsen & Toubro Ltd.,Construction,NIFTY 100,Large Cap,LT,INE018A01030
+LTM.NS,LTM Ltd.,Information Technology,NIFTY 100,Large Cap,LTM,INE214T01019
+M&M.NS,Mahindra & Mahindra Ltd.,Automobile and Auto Components,NIFTY 100,Large Cap,M&M,INE101A01026
+MARUTI.NS,Maruti Suzuki India Ltd.,Automobile and Auto Components,NIFTY 100,Large Cap,MARUTI,INE585B01010
+MAXHEALTH.NS,Max Healthcare Institute Ltd.,Healthcare,NIFTY 100,Large Cap,MAXHEALTH,INE027H01010
+MAZDOCK.NS,Mazagoan Dock Shipbuilders Ltd.,Capital Goods,NIFTY 100,Large Cap,MAZDOCK,INE249Z01020
+MOTHERSON.NS,Samvardhana Motherson International Ltd.,Automobile and Auto Components,NIFTY 100,Large Cap,MOTHERSON,INE775A01035
+MUTHOOTFIN.NS,Muthoot Finance Ltd.,Financial Services,NIFTY 100,Large Cap,MUTHOOTFIN,INE414G01012
+NESTLEIND.NS,Nestle India Ltd.,Fast Moving Consumer Goods,NIFTY 100,Large Cap,NESTLEIND,INE239A01024
+NTPC.NS,NTPC Ltd.,Power,NIFTY 100,Large Cap,NTPC,INE733E01010
+ONGC.NS,Oil & Natural Gas Corporation Ltd.,Oil Gas & Consumable Fuels,NIFTY 100,Large Cap,ONGC,INE213A01029
+PFC.NS,Power Finance Corporation Ltd.,Financial Services,NIFTY 100,Large Cap,PFC,INE134E01011
+PIDILITIND.NS,Pidilite Industries Ltd.,Chemicals,NIFTY 100,Large Cap,PIDILITIND,INE318A01026
+PNB.NS,Punjab National Bank,Financial Services,NIFTY 100,Large Cap,PNB,INE160A01022
+POLYCAB.NS,Polycab India Ltd.,Capital Goods,NIFTY 100,Large Cap,POLYCAB,INE455K01017
+POWERGRID.NS,Power Grid Corporation of India Ltd.,Power,NIFTY 100,Large Cap,POWERGRID,INE752E01010
+POWERINDIA.NS,Hitachi Energy India Ltd.,Capital Goods,NIFTY 100,Large Cap,POWERINDIA,INE07Y701011
+RELIANCE.NS,Reliance Industries Ltd.,Oil Gas & Consumable Fuels,NIFTY 100,Large Cap,RELIANCE,INE002A01018
+SBILIFE.NS,SBI Life Insurance Company Ltd.,Financial Services,NIFTY 100,Large Cap,SBILIFE,INE123W01016
+SBIN.NS,State Bank of India,Financial Services,NIFTY 100,Large Cap,SBIN,INE062A01020
+SHRIRAMFIN.NS,Shriram Finance Ltd.,Financial Services,NIFTY 100,Large Cap,SHRIRAMFIN,INE721A01047
+SIEMENS.NS,Siemens Ltd.,Capital Goods,NIFTY 100,Large Cap,SIEMENS,INE003A01024
+SOLARINDS.NS,Solar Industries India Ltd.,Chemicals,NIFTY 100,Large Cap,SOLARINDS,INE343H01029
+SUNPHARMA.NS,Sun Pharmaceutical Industries Ltd.,Healthcare,NIFTY 100,Large Cap,SUNPHARMA,INE044A01036
+TATACAP.NS,Tata Capital Ltd.,Financial Services,NIFTY 100,Large Cap,TATACAP,INE976I01016
+TATACONSUM.NS,Tata Consumer Products Ltd.,Fast Moving Consumer Goods,NIFTY 100,Large Cap,TATACONSUM,INE192A01025
+TATAPOWER.NS,Tata Power Co. Ltd.,Power,NIFTY 100,Large Cap,TATAPOWER,INE245A01021
+TATASTEEL.NS,Tata Steel Ltd.,Metals & Mining,NIFTY 100,Large Cap,TATASTEEL,INE081A01020
+TCS.NS,Tata Consultancy Services Ltd.,Information Technology,NIFTY 100,Large Cap,TCS,INE467B01029
+TECHM.NS,Tech Mahindra Ltd.,Information Technology,NIFTY 100,Large Cap,TECHM,INE669C01036
+TITAN.NS,Titan Company Ltd.,Consumer Durables,NIFTY 100,Large Cap,TITAN,INE280A01028
+TMCV.NS,Tata Motors Ltd.,Capital Goods,NIFTY 100,Large Cap,TMCV,INE1TAE01010
+TMPV.NS,Tata Motors Passenger Vehicles Ltd.,Automobile and Auto Components,NIFTY 100,Large Cap,TMPV,INE155A01022
+TORNTPHARM.NS,Torrent Pharmaceuticals Ltd.,Healthcare,NIFTY 100,Large Cap,TORNTPHARM,INE685A01028
+TRENT.NS,Trent Ltd.,Consumer Services,NIFTY 100,Large Cap,TRENT,INE849A01020
+TVSMOTOR.NS,TVS Motor Company Ltd.,Automobile and Auto Components,NIFTY 100,Large Cap,TVSMOTOR,INE494B01023
+ULTRACEMCO.NS,UltraTech Cement Ltd.,Construction Materials,NIFTY 100,Large Cap,ULTRACEMCO,INE481G01011
+UNIONBANK.NS,Union Bank of India,Financial Services,NIFTY 100,Large Cap,UNIONBANK,INE692A01016
+VAML.NS,Vedanta Aluminium Metal Ltd.,Metals & Mining,NIFTY 100,Large Cap,VAML,INE1CDF01017
+VBL.NS,Varun Beverages Ltd.,Fast Moving Consumer Goods,NIFTY 100,Large Cap,VBL,INE200M01039
+VEDL.NS,Vedanta Ltd.,Metals & Mining,NIFTY 100,Large Cap,VEDL,INE205A01025
+WIPRO.NS,Wipro Ltd.,Information Technology,NIFTY 100,Large Cap,WIPRO,INE075A01022
+ZYDUSLIFE.NS,Zydus Lifesciences Ltd.,Healthcare,NIFTY 100,Large Cap,ZYDUSLIFE,INE010B01027
+APLAPOLLO.NS,APL Apollo Tubes Ltd.,Capital Goods,NIFTY MIDCAP 50,Mid Cap,APLAPOLLO,INE702C01027
+ASHOKLEY.NS,Ashok Leyland Ltd.,Capital Goods,NIFTY MIDCAP 50,Mid Cap,ASHOKLEY,INE208A01029
+AUBANK.NS,AU Small Finance Bank Ltd.,Financial Services,NIFTY MIDCAP 50,Mid Cap,AUBANK,INE949L01017
+AUROPHARMA.NS,Aurobindo Pharma Ltd.,Healthcare,NIFTY MIDCAP 50,Mid Cap,AUROPHARMA,INE406A01037
+BHARATFORG.NS,Bharat Forge Ltd.,Automobile and Auto Components,NIFTY MIDCAP 50,Mid Cap,BHARATFORG,INE465A01025
+BHEL.NS,Bharat Heavy Electricals Ltd.,Capital Goods,NIFTY MIDCAP 50,Mid Cap,BHEL,INE257A01026
+DABUR.NS,Dabur India Ltd.,Fast Moving Consumer Goods,NIFTY MIDCAP 50,Mid Cap,DABUR,INE016A01026
+DIXON.NS,Dixon Technologies (India) Ltd.,Consumer Durables,NIFTY MIDCAP 50,Mid Cap,DIXON,INE935N01020
+FEDERALBNK.NS,Federal Bank Ltd.,Financial Services,NIFTY MIDCAP 50,Mid Cap,FEDERALBNK,INE171A01029
+FORTIS.NS,Fortis Healthcare Ltd.,Healthcare,NIFTY MIDCAP 50,Mid Cap,FORTIS,INE061F01013
+GLENMARK.NS,Glenmark Pharmaceuticals Ltd.,Healthcare,NIFTY MIDCAP 50,Mid Cap,GLENMARK,INE935A01035
+GMRAIRPORT.NS,GMR Airports Ltd.,Services,NIFTY MIDCAP 50,Mid Cap,GMRAIRPORT,INE776C01039
+GODREJPROP.NS,Godrej Properties Ltd.,Realty,NIFTY MIDCAP 50,Mid Cap,GODREJPROP,INE484J01027
+GVT&D.NS,GE Vernova T&D India Ltd.,Capital Goods,NIFTY MIDCAP 50,Mid Cap,GVT&D,INE200A01026
+HAVELLS.NS,Havells India Ltd.,Consumer Durables,NIFTY MIDCAP 50,Mid Cap,HAVELLS,INE176B01034
+HEROMOTOCO.NS,Hero MotoCorp Ltd.,Automobile and Auto Components,NIFTY MIDCAP 50,Mid Cap,HEROMOTOCO,INE158A01026
+HINDPETRO.NS,Hindustan Petroleum Corporation Ltd.,Oil Gas & Consumable Fuels,NIFTY MIDCAP 50,Mid Cap,HINDPETRO,INE094A01015
+ICICIGI.NS,ICICI Lombard General Insurance Company Ltd.,Financial Services,NIFTY MIDCAP 50,Mid Cap,ICICIGI,INE765G01017
+IDFCFIRSTB.NS,IDFC First Bank Ltd.,Financial Services,NIFTY MIDCAP 50,Mid Cap,IDFCFIRSTB,INE092T01019
+INDHOTEL.NS,Indian Hotels Co. Ltd.,Consumer Services,NIFTY MIDCAP 50,Mid Cap,INDHOTEL,INE053A01029
+INDUSINDBK.NS,IndusInd Bank Ltd.,Financial Services,NIFTY MIDCAP 50,Mid Cap,INDUSINDBK,INE095A01012
+INDUSTOWER.NS,Indus Towers Ltd.,Telecommunication,NIFTY MIDCAP 50,Mid Cap,INDUSTOWER,INE121J01017
+JSWENERGY.NS,JSW Energy Ltd.,Power,NIFTY MIDCAP 50,Mid Cap,JSWENERGY,INE121E01018
+LAURUSLABS.NS,Laurus Labs Ltd.,Healthcare,NIFTY MIDCAP 50,Mid Cap,LAURUSLABS,INE947Q01028
+LUPIN.NS,Lupin Ltd.,Healthcare,NIFTY MIDCAP 50,Mid Cap,LUPIN,INE326A01037
+MANKIND.NS,Mankind Pharma Ltd.,Healthcare,NIFTY MIDCAP 50,Mid Cap,MANKIND,INE634S01028
+MARICO.NS,Marico Ltd.,Fast Moving Consumer Goods,NIFTY MIDCAP 50,Mid Cap,MARICO,INE196A01026
+MCX.NS,Multi Commodity Exchange of India Ltd.,Financial Services,NIFTY MIDCAP 50,Mid Cap,MCX,INE745G01043
+MFSL.NS,Max Financial Services Ltd.,Financial Services,NIFTY MIDCAP 50,Mid Cap,MFSL,INE180A01020
+NATIONALUM.NS,National Aluminium Co. Ltd.,Metals & Mining,NIFTY MIDCAP 50,Mid Cap,NATIONALUM,INE139A01034
+NAUKRI.NS,Info Edge (India) Ltd.,Consumer Services,NIFTY MIDCAP 50,Mid Cap,NAUKRI,INE663F01032
+NHPC.NS,NHPC Ltd.,Power,NIFTY MIDCAP 50,Mid Cap,NHPC,INE848E01016
+NMDC.NS,NMDC Ltd.,Metals & Mining,NIFTY MIDCAP 50,Mid Cap,NMDC,INE584A01023
+NYKAA.NS,FSN E-Commerce Ventures Ltd.,Consumer Services,NIFTY MIDCAP 50,Mid Cap,NYKAA,INE388Y01029
+OIL.NS,Oil India Ltd.,Oil Gas & Consumable Fuels,NIFTY MIDCAP 50,Mid Cap,OIL,INE274J01014
+PAYTM.NS,One 97 Communications Ltd.,Financial Services,NIFTY MIDCAP 50,Mid Cap,PAYTM,INE982J01020
+PERSISTENT.NS,Persistent Systems Ltd.,Information Technology,NIFTY MIDCAP 50,Mid Cap,PERSISTENT,INE262H01021
+PHOENIXLTD.NS,Phoenix Mills Ltd.,Realty,NIFTY MIDCAP 50,Mid Cap,PHOENIXLTD,INE211B01039
+POLICYBZR.NS,PB Fintech Ltd.,Financial Services,NIFTY MIDCAP 50,Mid Cap,POLICYBZR,INE417T01026
+PRESTIGE.NS,Prestige Estates Projects Ltd.,Realty,NIFTY MIDCAP 50,Mid Cap,PRESTIGE,INE811K01011
+RECLTD.NS,REC Ltd.,Financial Services,NIFTY MIDCAP 50,Mid Cap,RECLTD,INE020B01018
+SRF.NS,SRF Ltd.,Chemicals,NIFTY MIDCAP 50,Mid Cap,SRF,INE647A01010
+SUZLON.NS,Suzlon Energy Ltd.,Capital Goods,NIFTY MIDCAP 50,Mid Cap,SUZLON,INE040H01021
+SWIGGY.NS,Swiggy Ltd.,Consumer Services,NIFTY MIDCAP 50,Mid Cap,SWIGGY,INE00H001014
+TIINDIA.NS,Tube Investments of India Ltd.,Automobile and Auto Components,NIFTY MIDCAP 50,Mid Cap,TIINDIA,INE974X01010
+UNITDSPR.NS,United Spirits Ltd.,Fast Moving Consumer Goods,NIFTY MIDCAP 50,Mid Cap,UNITDSPR,INE854D01024
+UPL.NS,UPL Ltd.,Chemicals,NIFTY MIDCAP 50,Mid Cap,UPL,INE628A01036
+VMM.NS,Vishal Mega Mart Ltd.,Consumer Services,NIFTY MIDCAP 50,Mid Cap,VMM,INE01EA01019
+WAAREEENER.NS,Waaree Energies Ltd.,Capital Goods,NIFTY MIDCAP 50,Mid Cap,WAAREEENER,INE377N01017
+YESBANK.NS,Yes Bank Ltd.,Financial Services,NIFTY MIDCAP 50,Mid Cap,YESBANK,INE528G01035
