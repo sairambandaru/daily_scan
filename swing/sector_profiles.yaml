@@ -1,0 +1,222 @@
+# Sector-specific starting parameters for the swing scanner.
+# These are initial research defaults, NOT optimized trading rules.
+# Backtest and paper-trade before relying on any generated signal.
+#
+# The engine should:
+# 1. Load defaults first.
+# 2. Override only keys present in the matching sector profile.
+# 3. Fall back to defaults for an unknown sector.
+#
+# Volume multiple is measured against the prior 20-session average volume.
+# ATR percentage means ATR(14) / close * 100.
+
+defaults:
+  liquidity:
+    lookback_days: 20
+    min_avg_daily_turnover_inr:
+      Large Cap: 50000000   # INR 5 crore
+      Mid Cap: 20000000     # INR 2 crore
+
+  breakout:
+    volume_multiple: 1.5
+    rsi_min: 55
+    rsi_max: 72
+    max_extension_from_ema20_pct: 8.0
+
+  pullback:
+    rsi_min: 45
+    rsi_max: 65
+    max_distance_from_ema20_atr: 0.75
+    require_reclaim_of_ema20: true
+
+  risk:
+    atr_period: 14
+    atr_stop_multiple: 2.0
+    max_initial_stop_pct: 10.0
+
+  volatility:
+    max_atr_pct: 7.0
+
+sector_profiles:
+  "Automobile and Auto Components":
+    breakout:
+      volume_multiple: 1.5
+      rsi_min: 55
+      rsi_max: 70
+    risk:
+      atr_stop_multiple: 2.0
+    volatility:
+      max_atr_pct: 7.0
+
+  "Capital Goods":
+    breakout:
+      volume_multiple: 1.5
+      rsi_min: 55
+      rsi_max: 72
+    risk:
+      atr_stop_multiple: 2.1
+    volatility:
+      max_atr_pct: 7.5
+
+  "Chemicals":
+    breakout:
+      volume_multiple: 1.7
+      rsi_min: 55
+      rsi_max: 72
+    risk:
+      atr_stop_multiple: 2.2
+    volatility:
+      max_atr_pct: 8.0
+
+  "Construction":
+    breakout:
+      volume_multiple: 1.5
+      rsi_min: 55
+      rsi_max: 70
+    risk:
+      atr_stop_multiple: 2.1
+    volatility:
+      max_atr_pct: 7.5
+
+  "Construction Materials":
+    breakout:
+      volume_multiple: 1.5
+      rsi_min: 55
+      rsi_max: 70
+    risk:
+      atr_stop_multiple: 2.0
+    volatility:
+      max_atr_pct: 7.0
+
+  "Consumer Durables":
+    breakout:
+      volume_multiple: 1.5
+      rsi_min: 55
+      rsi_max: 70
+    pullback:
+      rsi_min: 45
+      rsi_max: 65
+    risk:
+      atr_stop_multiple: 2.0
+
+  "Consumer Services":
+    breakout:
+      volume_multiple: 1.6
+      rsi_min: 55
+      rsi_max: 72
+    risk:
+      atr_stop_multiple: 2.2
+    volatility:
+      max_atr_pct: 8.0
+
+  "Fast Moving Consumer Goods":
+    breakout:
+      volume_multiple: 1.3
+      rsi_min: 52
+      rsi_max: 68
+    pullback:
+      rsi_min: 45
+      rsi_max: 63
+    risk:
+      atr_stop_multiple: 1.8
+    volatility:
+      max_atr_pct: 6.0
+
+  "Financial Services":
+    breakout:
+      volume_multiple: 1.5
+      rsi_min: 52
+      rsi_max: 70
+    pullback:
+      rsi_min: 45
+      rsi_max: 65
+    risk:
+      atr_stop_multiple: 1.9
+    volatility:
+      max_atr_pct: 7.0
+
+  "Healthcare":
+    breakout:
+      volume_multiple: 1.5
+      rsi_min: 55
+      rsi_max: 70
+    risk:
+      atr_stop_multiple: 2.1
+    volatility:
+      max_atr_pct: 7.5
+
+  "Information Technology":
+    breakout:
+      volume_multiple: 1.4
+      rsi_min: 55
+      rsi_max: 70
+    pullback:
+      rsi_min: 45
+      rsi_max: 65
+    risk:
+      atr_stop_multiple: 2.0
+    volatility:
+      max_atr_pct: 7.0
+
+  "Metals & Mining":
+    breakout:
+      volume_multiple: 1.7
+      rsi_min: 55
+      rsi_max: 72
+    risk:
+      atr_stop_multiple: 2.3
+    volatility:
+      max_atr_pct: 9.0
+
+  "Oil Gas & Consumable Fuels":
+    breakout:
+      volume_multiple: 1.7
+      rsi_min: 55
+      rsi_max: 72
+    risk:
+      atr_stop_multiple: 2.2
+    volatility:
+      max_atr_pct: 8.5
+
+  "Power":
+    breakout:
+      volume_multiple: 1.4
+      rsi_min: 52
+      rsi_max: 70
+    pullback:
+      rsi_min: 45
+      rsi_max: 65
+    risk:
+      atr_stop_multiple: 1.9
+    volatility:
+      max_atr_pct: 7.0
+
+  "Realty":
+    breakout:
+      volume_multiple: 1.7
+      rsi_min: 55
+      rsi_max: 72
+    risk:
+      atr_stop_multiple: 2.3
+    volatility:
+      max_atr_pct: 9.0
+
+  "Services":
+    breakout:
+      volume_multiple: 1.6
+      rsi_min: 55
+      rsi_max: 72
+    risk:
+      atr_stop_multiple: 2.2
+    volatility:
+      max_atr_pct: 8.0
+
+  "Telecommunication":
+    breakout:
+      volume_multiple: 1.5
+      rsi_min: 52
+      rsi_max: 70
+    risk:
+      atr_stop_multiple: 2.0
+    volatility:
+      max_atr_pct: 7.5
