@@ -84,7 +84,7 @@ strategies:
 risk:
   # Risk per trade is a percentage of configured account equity.
   # Account equity is intentionally not hard-coded; configure it locally.
-  account_equity_inr: null
+  account_equity_inr: 100000
   risk_per_trade_pct: 0.5
   max_open_positions: 8
   max_total_open_risk_pct: 4.0
