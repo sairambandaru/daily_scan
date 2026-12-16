@@ -780,7 +780,39 @@ def run_scan(
     # reservations prevent multiple same-run signals from exceeding the
     # configured portfolio risk limits if the user acts on every alert.
     risk_config = global_config.get("risk", {}) or {}
-    account_equity = risk_config.get("account_equity_inr")
+
+    # Prefer the private GitHub Actions secret. Fall back to YAML only for
+    # local development; never log or include the account-equity value in
+    # reports, notifications, or exception messages.
+    equity_env_name = str(
+        risk_config.get("account_equity_env", "SWING_ACCOUNT_EQUITY_INR")
+    )
+    equity_env_value = os.getenv(equity_env_name, "").strip()
+    if equity_env_value:
+        try:
+            account_equity = float(equity_env_value)
+        except (TypeError, ValueError):
+            raise ValueError(
+                f"{equity_env_name} must contain a positive numeric INR value."
+            ) from None
+        if not math.isfinite(account_equity) or account_equity <= 0:
+            raise ValueError(
+                f"{equity_env_name} must contain a positive numeric INR value."
+            )
+    else:
+        account_equity = risk_config.get("account_equity_inr")
+        if account_equity not in (None, ""):
+            try:
+                account_equity = float(account_equity)
+            except (TypeError, ValueError):
+                raise ValueError(
+                    "risk.account_equity_inr must be a positive numeric INR value."
+                ) from None
+            if not math.isfinite(account_equity) or account_equity <= 0:
+                raise ValueError(
+                    "risk.account_equity_inr must be a positive numeric INR value."
+                )
+
     existing_position_records = positions.to_dict(orient="records")
     risk_reservations: List[Dict[str, Any]] = list(existing_position_records)
 
