@@ -1,0 +1,129 @@
+# Global configuration for the independent swing-trading scanner.
+# Signals only: this project does not place broker orders.
+# Review and backtest all thresholds before using them with real capital.
+
+app:
+  name: swing_trading_scanner
+  timezone: Asia/Kolkata
+  mode: signals_only
+
+market:
+  exchange: NSE
+  trading_days: [Monday, Tuesday, Wednesday, Thursday, Friday]
+  scan_time_ist: "18:30"
+  candle_interval: "1d"
+
+data:
+  provider: yfinance
+  history_period: "2y"
+  auto_adjust: true
+  minimum_history_bars: 220
+  timeout_seconds: 20
+  retries: 3
+  retry_delay_seconds: 2
+  reject_stale_data: true
+  # Data freshness validation should compare the last completed daily candle
+  # with the latest expected NSE trading session; do not assume yfinance is real-time.
+
+universe:
+  file: swing/data/universe.csv
+  symbol_column: symbol
+  company_column: company_name
+  sector_column: sector
+  market_cap_category_column: market_cap_category
+  expected_unique_symbols: 150
+
+sector_profiles:
+  file: swing/sector_profiles.yaml
+  unknown_sector_policy: use_defaults
+
+positions:
+  file: swing/positions.csv
+  # Keep this file with headers only until you add paper/live holdings.
+  required_columns:
+    - symbol
+    - entry_price
+    - quantity
+    - entry_date
+    - initial_stop
+
+indicators:
+  sma_periods: [20, 50, 200]
+  ema_periods: [20]
+  rsi_period: 14
+  atr_period: 14
+  volume_average_period: 20
+  breakout_high_lookback: 20
+
+strategies:
+  breakout:
+    enabled: true
+    trend:
+      require_close_above_sma50: true
+      require_close_above_sma200: true
+      require_sma50_above_sma200: true
+    trigger:
+      compare_with_prior_completed_high: true
+      volume_confirmation: true
+      use_sector_profile_rsi_range: true
+      use_sector_profile_volume_multiple: true
+      use_sector_profile_max_extension: true
+
+  pullback:
+    enabled: true
+    trend:
+      require_close_above_sma200: true
+      require_sma50_above_sma200: true
+    setup:
+      reference_ema: 20
+      allow_sma50_support: true
+      use_sector_profile_max_distance_from_ema20_atr: true
+      require_bullish_candle_confirmation: true
+      use_sector_profile_rsi_range: true
+
+risk:
+  # Risk per trade is a percentage of configured account equity.
+  # Account equity is intentionally not hard-coded; configure it locally.
+  account_equity_inr: null
+  risk_per_trade_pct: 0.5
+  max_open_positions: 8
+  max_total_open_risk_pct: 4.0
+  use_sector_profile_atr_stop: true
+  max_initial_stop_pct_from_sector_profile: true
+  reject_if_quantity_below_one: true
+
+exits:
+  atr_stop_enabled: true
+  use_sector_profile_atr_stop_multiple: true
+  review_trailing_stop_on_ema20_close_below: true
+  review_exit_after_consecutive_closes_below_sma50: 2
+  # Exit logic should generate an alert/review status only; no broker execution.
+  target_r_multiple_for_first_review: 2.0
+
+signals:
+  minimum_signal_gap_days: 5
+  do_not_repeat_same_signal_without_new_setup: true
+  include_watchlist_candidates: true
+  include_rejection_reasons_in_log: true
+
+notifications:
+  telegram:
+    enabled: true
+    bot_token_env: TELEGRAM_BOT_TOKEN
+    chat_id_env: TELEGRAM_CHAT_ID
+    send_breakout_signals: true
+    send_pullback_signals: true
+    send_exit_reviews: true
+    send_daily_summary: true
+
+output:
+  directory: swing/output
+  latest_signals_csv: swing/output/latest_signals.csv
+  signal_history_csv: swing/output/signal_history.csv
+  scan_log_file: swing/output/scan.log
+  save_no_signal_summary: true
+
+logging:
+  level: INFO
+  include_data_warnings: true
+  include_rejected_symbols: true
