@@ -1,0 +1,74 @@
+name: Swing Trading Signals
+
+on:
+  # GitHub schedule uses UTC. 13:05 UTC = 18:35 IST.
+  # Five minutes past the hour helps avoid the top-of-hour schedule load.
+  schedule:
+    - cron: "5 13 * * 1-5"
+
+  # Manual runs do not send Telegram alerts unless explicitly enabled.
+  workflow_dispatch:
+    inputs:
+      send_telegram:
+        description: "Send Telegram notifications for this manual run"
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: swing-trading-signals-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  run-swing-scanner:
+    name: Run EOD Swing Scanner
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+          cache-dependency-path: requirements.txt
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Check Python syntax
+        run: |
+          python -m compileall -q swing
+
+      - name: Run swing scanner
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          SWING_ACCOUNT_EQUITY_INR: ${{ secrets.SWING_ACCOUNT_EQUITY_INR }}
+          SEND_TELEGRAM: ${{ github.event_name == 'schedule' || inputs.send_telegram }}
+          PYTHONUNBUFFERED: "1"
+        run: |
+          if [ "$SEND_TELEGRAM" = "true" ]; then
+            python swing/swing_engine.py
+          else
+            python swing/swing_engine.py --no-telegram
+          fi
+
+      - name: Save scan reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: swing-scan-reports-${{ github.run_number }}
+          path: |
+            swing/output/*.csv
+            swing/output/scan.log
+          if-no-files-found: warn
+          retention-days: 14
