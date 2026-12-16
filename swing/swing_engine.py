@@ -346,11 +346,18 @@ def _data_is_fresh(
 
 def _read_signal_history(path: Path) -> pd.DataFrame:
     if not path.exists() or path.stat().st_size == 0:
-        return pd.DataFrame(columns=["symbol", "strategy", "signal_date"])
+        path.parent.mkdir(parents=True, exist_ok=True)
+        empty_history = pd.DataFrame(columns=["symbol", "strategy", "signal_date"])
+        empty_history.to_csv(path, index=False)
+        return empty_history
     try:
         history = pd.read_csv(path, dtype=str)
     except Exception:
-        return pd.DataFrame(columns=["symbol", "strategy", "signal_date"])
+        # Preserve a valid empty history file so the workflow cache can store
+        # the state even on days with no entry candidates.
+        empty_history = pd.DataFrame(columns=["symbol", "strategy", "signal_date"])
+        empty_history.to_csv(path, index=False)
+        return empty_history
 
     expected = {"symbol", "strategy", "signal_date"}
     if not expected.issubset(history.columns):
@@ -833,8 +840,9 @@ def run_scan(
         if account_equity in (None, ""):
             signal["risk_status"] = "NOT_CONFIGURED"
             signal["risk_reason"] = (
-                "Set risk.account_equity_inr in swing/swing_config.yaml "
-                "to calculate a quantity and approve portfolio risk."
+                "Set the SWING_ACCOUNT_EQUITY_INR GitHub Secret (or configure "
+                "risk.account_equity_inr locally) to calculate quantity and "
+                "check portfolio risk."
             )
             signal["proposed_quantity"] = None
             signal["proposed_position_value_inr"] = None
@@ -847,6 +855,7 @@ def run_scan(
                     entry_price=signal["entry_reference_price"],
                     initial_stop=signal["initial_stop"],
                     swing_config=global_config,
+                    account_equity_inr=account_equity,
                     existing_positions=risk_reservations,
                     sector_profile=effective_profile,
                 )
