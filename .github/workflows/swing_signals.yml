@@ -44,11 +44,20 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
+      - name: Restore signal history
+        uses: actions/cache/restore@v4
+        with:
+          path: swing/output/signal_history.csv
+          key: swing-history-${{ github.ref_name }}-${{ github.run_id }}
+          restore-keys: |
+            swing-history-${{ github.ref_name }}-
+
       - name: Check Python syntax
         run: |
           python -m compileall -q swing
 
       - name: Run swing scanner
+        id: run_swing_scan
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
@@ -61,6 +70,13 @@ jobs:
           else
             python swing/swing_engine.py --no-telegram
           fi
+
+      - name: Save signal history
+        if: always() && steps.run_swing_scan.outcome == 'success'
+        uses: actions/cache/save@v4
+        with:
+          path: swing/output/signal_history.csv
+          key: swing-history-${{ github.ref_name }}-${{ github.run_id }}
 
       - name: Save scan reports
         if: always()
