@@ -1,0 +1,11 @@
+# Add under the existing `data:` section in swing/swing_config.yaml.
+  publication_delay_minutes: 30
+  session_calendar: "swing/data/nse_trading_holidays.csv"
+  require_latest_completed_session: true
+  source_name: "yfinance"
+  adjustment_basis: "auto_adjusted"
+  official_eod_crosscheck:
+    enabled: false
+    source: "nse_bhavcopy"
+    price_tolerance_pct: 0.75
+    volume_tolerance_pct: 2.0
