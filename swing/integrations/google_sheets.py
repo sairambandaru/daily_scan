@@ -8,7 +8,8 @@ from __future__ import annotations
 
 import json
 import os
-from typing import Any, Iterable, Sequence
+import re
+from typing import Any, Sequence
 from urllib.parse import quote
 
 import google.auth.transport.requests
@@ -21,6 +22,20 @@ API_ROOT = "https://sheets.googleapis.com/v4/spreadsheets"
 
 class SheetsConfigError(RuntimeError):
     pass
+
+
+class GoogleSheetsAPIError(RuntimeError):
+    """Safe summary of a Google Sheets HTTP error; never includes request URLs."""
+
+    def __init__(self, operation: str, status_code: int, api_status: str, message: str):
+        self.operation = operation
+        self.status_code = status_code
+        self.api_status = api_status
+        self.message = message
+        label = f" {api_status}" if api_status else ""
+        super().__init__(
+            f"Google Sheets {operation} failed (HTTP {status_code}{label}): {message}"
+        )
 
 
 class GoogleSheets:
@@ -36,7 +51,7 @@ class GoogleSheets:
             self.credentials = service_account.Credentials.from_service_account_info(
                 info, scopes=SCOPES
             )
-        except Exception as exc:
+        except Exception:
             raise SheetsConfigError(
                 "GOOGLE_SERVICE_ACCOUNT_JSON is invalid or incomplete."
             ) from None
@@ -50,10 +65,35 @@ class GoogleSheets:
             "Content-Type": "application/json",
         }
 
+    def _check_response(self, response: requests.Response, operation: str) -> None:
+        if response.ok:
+            return
+
+        api_status = ""
+        message = "Google API returned an error without a readable message."
+        try:
+            payload = response.json()
+            error = payload.get("error", {}) if isinstance(payload, dict) else {}
+            if isinstance(error, dict):
+                api_status = str(error.get("status", ""))[:60]
+                candidate = error.get("message")
+                if candidate:
+                    message = str(candidate)
+        except (ValueError, TypeError):
+            message = "Google API returned a non-JSON error response."
+
+        # Error messages can occasionally echo resource identifiers. Do not put
+        # the spreadsheet ID or request URL into GitHub Actions logs.
+        message = message.replace(self.spreadsheet_id, "[spreadsheet-id-redacted]")
+        message = re.sub(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}", "[email-redacted]", message)
+        message = re.sub(r"ya29\.[A-Za-z0-9._-]+", "[token-redacted]", message)
+        message = " ".join(message.split())[:300]
+        raise GoogleSheetsAPIError(operation, response.status_code, api_status, message)
+
     def read(self, a1_range: str) -> list[list[Any]]:
         url = f"{API_ROOT}/{self.spreadsheet_id}/values/{quote(a1_range, safe='!:$')}"
         response = self.session.get(url, headers=self._headers(), timeout=30)
-        response.raise_for_status()
+        self._check_response(response, "read")
         return response.json().get("values", [])
 
     def append(self, a1_range: str, rows: Sequence[Sequence[Any]]) -> int:
@@ -73,7 +113,7 @@ class GoogleSheets:
             json={"majorDimension": "ROWS", "values": [list(row) for row in rows]},
             timeout=30,
         )
-        response.raise_for_status()
+        self._check_response(response, "append")
         return int(response.json().get("updates", {}).get("updatedRows", 0))
 
     def append_unique(
