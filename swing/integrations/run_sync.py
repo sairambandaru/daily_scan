@@ -16,7 +16,7 @@ from zoneinfo import ZoneInfo
 
 import requests
 
-from .google_sheets import GoogleSheets, SheetsConfigError
+from .google_sheets import GoogleSheets, GoogleSheetsAPIError, SheetsConfigError
 from .kite_readonly import KiteReadOnlyClient, KiteConfigError
 from .reconcile import build_kite_rows
 
@@ -100,7 +100,12 @@ def main() -> int:
             for row in existing_alert_rows[1:]
             if row and str(row[0]).strip()
         } if existing_alert_rows else set()
+    except GoogleSheetsAPIError as exc:
+        logging.error("Could not read alert history from Google Sheets: %s", exc)
+        return 2
     except Exception as exc:
+        # Avoid printing exception text: request exceptions can contain URLs
+        # with the spreadsheet ID or other resource identifiers.
         logging.error("Could not read alert history from Google Sheets: %s", type(exc).__name__)
         return 2
 
@@ -179,8 +184,12 @@ def main() -> int:
                 "FAILED", "", "NO", f"run_id={run_id}",
             ]])
 
+    except GoogleSheetsAPIError as exc:
+        logging.error("Google Sheets write failed: %s", exc)
+        return 2
     except Exception as exc:
-        logging.exception("Google Sheets write failed: %s", type(exc).__name__)
+        # Unexpected request exceptions can contain resource URLs; log only type.
+        logging.error("Google Sheets write failed: %s", type(exc).__name__)
         return 2
 
     sent = sum(1 for row in alert_rows if row[7] == "SENT")
