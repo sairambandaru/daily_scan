@@ -127,3 +127,11 @@ logging:
   level: INFO
   include_data_warnings: true
   include_rejected_symbols: true
+
+data:
+  holiday_calendar_file: swing/data/nse_trading_holidays.csv
+  require_holiday_calendar: true
+  publication_delay_minutes: 30
+
+output:
+  data_quality_csv: swing/output/data_quality.csv
