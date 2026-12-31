@@ -24,6 +24,9 @@ data:
   reject_stale_data: true
   # Data freshness validation should compare the last completed daily candle
   # with the latest expected NSE trading session; do not assume yfinance is real-time.
+  holiday_calendar_file: swing/data/nse_trading_holidays.csv
+  require_holiday_calendar: true
+  publication_delay_minutes: 30
 
 universe:
   file: swing/data/universe.csv
@@ -122,16 +125,9 @@ output:
   signal_history_csv: swing/output/signal_history.csv
   scan_log_file: swing/output/scan.log
   save_no_signal_summary: true
+  data_quality_csv: swing/output/data_quality.csv  
 
 logging:
   level: INFO
   include_data_warnings: true
   include_rejected_symbols: true
-
-data:
-  holiday_calendar_file: swing/data/nse_trading_holidays.csv
-  require_holiday_calendar: true
-  publication_delay_minutes: 30
-
-output:
-  data_quality_csv: swing/output/data_quality.csv
