@@ -206,7 +206,7 @@ def main() -> int:
     try:
         if signal_rows:
             _append_unique_verified(
-                    sheet, "Signals!A4:R1004", signal_rows, "Signals"
+                sheet, "Signals!A4:R1004", signal_rows, "Signals"
             )
         if alert_rows:
             _append_unique_verified(
