@@ -76,6 +76,51 @@ def _exit_message(e: dict) -> str:
     )
 
 
+def _append_unique_verified(sheet: GoogleSheets, a1_range: str, rows: list[list], label: str) -> tuple[int, int]:
+    """Append deduplicated rows, then verify them by reading the sheet."""
+    if not rows:
+        logging.info(
+            "Google Sheets %s | prepared=0 | appended=0 | verified=0",
+            label,
+        )
+        return 0, 0
+
+    expected_keys = {
+        str(row[0]).strip()
+        for row in rows
+        if row and str(row[0]).strip()
+    }
+
+    appended = sheet.append_unique(a1_range, rows, 0)
+
+    saved_rows = sheet.read(a1_range)
+    saved_keys = {
+        str(row[0]).strip()
+        for row in saved_rows[1:]
+        if row and str(row[0]).strip()
+    } if saved_rows else set()
+
+    verified = expected_keys.intersection(saved_keys)
+    missing = expected_keys.difference(saved_keys)
+
+    logging.info(
+        "Google Sheets %s | prepared=%d | appended=%d | verified=%d | missing=%d",
+        label,
+        len(rows),
+        appended,
+        len(verified),
+        len(missing),
+    )
+
+    if missing:
+        raise RuntimeError(
+            f"Google Sheets {label} write verification failed: "
+            f"{len(missing)} row(s) missing."
+        )
+
+    return appended, len(verified)
+
+
 def main() -> int:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     now = datetime.now(ZoneInfo("Asia/Kolkata")).isoformat(timespec="seconds")
@@ -160,9 +205,13 @@ def main() -> int:
 
     try:
         if signal_rows:
-            sheet.append_unique("Signals!A4:R1004", signal_rows, 0)
+            _append_unique_verified(
+                    sheet, "Signals!A4:R1004", signal_rows, "Signals"
+            )
         if alert_rows:
-            sheet.append_unique("Alert_Log!A4:K1004", alert_rows, 0)
+            _append_unique_verified(
+                sheet, "Alert_Log!A4:K1004", alert_rows, "Alert_Log"
+            )
 
         # Optional Kite snapshot. A missing/expired daily token is a skip,
         # not a reason to fail scanner signals or Google Sheets delivery.
