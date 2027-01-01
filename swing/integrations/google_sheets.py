@@ -114,7 +114,21 @@ class GoogleSheets:
             timeout=30,
         )
         self._check_response(response, "append")
-        return int(response.json().get("updates", {}).get("updatedRows", 0))
+        result = response.json()
+        updates = result.get("updates", {})
+
+        updated_range = updates.get("updatedRange", "UNKNOWN")
+        updated_rows = updates.get("updatedRows", 0)
+        updated_columns = updates.get("updatedColumns", 0)
+
+        print(
+            "Google Sheets API write result | "
+            f"range={updated_range} | "
+            f"rows={updated_rows} | "
+            f"columns={updated_columns}"
+        )
+        
+        return int(updated_rows)
 
     def append_unique(
         self,
