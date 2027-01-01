@@ -5,6 +5,11 @@ on:
     - cron: "5 13 * * 1-5"
   workflow_dispatch:
     inputs:
+      test_google_sheets:
+          description: "Run Google Sheets connection test only"
+          required: false
+          type: boolean
+          default: false
       send_telegram:
         description: "Send Telegram alerts during this manual run"
         required: false
