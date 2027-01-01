@@ -56,15 +56,21 @@ jobs:
 
       - name: Compile Python
         run: python -m compileall -q swing
-
+      - name: Google Sheets connection test
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.test_google_sheets }}
+        env:
+          GOOGLE_SHEETS_ID: ${{ secrets.GOOGLE_SHEETS_ID }}
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+        run: python -m swing.integrations.sheets_smoke_test
       - name: Run scanner without direct alerts
+        if: ${{ !inputs.test_google_sheets }}
         id: scan
         env:
           SWING_ACCOUNT_EQUITY_INR: ${{ secrets.SWING_ACCOUNT_EQUITY_INR }}
         run: python swing/swing_engine.py --no-telegram
 
       - name: Sync Telegram, Google Sheets and Kite read-only
-        if: steps.scan.outcome == 'success'
+        if: steps.scan.outcome == 'success' && !inputs.test_google_sheets
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
